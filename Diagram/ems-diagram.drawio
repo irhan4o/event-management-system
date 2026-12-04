@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram id="ems-er" name="Event Management System">
-    <mxGraphModel dx="2049" dy="1135" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
+    <mxGraphModel dx="4285" dy="2373" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -238,7 +238,7 @@
         <mxCell id="t_ticket_types_n0" parent="t_ticket_types" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Courier New;fontSize=12;fontColor=#1b2430;" value="id" vertex="1">
           <mxGeometry height="20" width="132" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="t_ticket_types_t0" parent="t_ticket_types" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="INT" vertex="1">
+        <mxCell id="t_ticket_types_t0" parent="t_ticket_types" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="CHAR(3)" vertex="1">
           <mxGeometry height="20" width="106" x="132" y="30" as="geometry" />
         </mxCell>
         <mxCell id="t_ticket_types_g0" parent="t_ticket_types" style="text;html=0;align=right;verticalAlign=middle;spacingRight=8;fontStyle=1;fontSize=10;fontColor=#9a4a00;" value="PK" vertex="1">
@@ -247,7 +247,7 @@
         <mxCell id="t_ticket_types_n2" parent="t_ticket_types" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Courier New;fontSize=12;fontColor=#1b2430;" value="name" vertex="1">
           <mxGeometry height="20" width="132" y="52" as="geometry" />
         </mxCell>
-        <mxCell id="t_ticket_types_t2" parent="t_ticket_types" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="VARCHAR(20)" vertex="1">
+        <mxCell id="t_ticket_types_t2" parent="t_ticket_types" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="VARCHAR(50)" vertex="1">
           <mxGeometry height="20" width="106" x="132" y="52" as="geometry" />
         </mxCell>
         <mxCell id="t_ticket_types_g2" parent="t_ticket_types" style="text;html=0;align=right;verticalAlign=middle;spacingRight=8;fontStyle=1;fontSize=10;fontColor=#9a4a00;" value="NN" vertex="1">
