@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram id="ems-er" name="Event Management System">
-    <mxGraphModel dx="4285" dy="2373" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
+    <mxGraphModel dx="2049" dy="1135" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -181,7 +181,7 @@
         <mxCell id="t_events_t7" parent="t_events" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="CHAR(3)" vertex="1">
           <mxGeometry height="20" width="106" x="132" y="170" as="geometry" />
         </mxCell>
-        <mxCell id="t_events_g7" parent="t_events" style="text;html=0;align=right;verticalAlign=middle;spacingRight=8;fontStyle=1;fontSize=10;fontColor=#9a4a00;" value="NN" vertex="1">
+        <mxCell id="t_events_g7" parent="t_events" style="text;html=0;align=right;verticalAlign=middle;spacingRight=8;fontStyle=1;fontSize=10;fontColor=#9a4a00;" value="FK NN" vertex="1">
           <mxGeometry height="20" width="62" x="238" y="170" as="geometry" />
         </mxCell>
         <mxCell id="t_events_n8" parent="t_events" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Courier New;fontSize=12;fontColor=#1b2430;" value="min_age" vertex="1">
@@ -547,7 +547,7 @@
         <mxCell id="2YyxEMkieE0dGTY2nspi-16" edge="1" parent="1" source="t_tickets_g4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.244;entryY=-0.017;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryPerimeter=0;" target="t_seats">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="2YyxEMkieE0dGTY2nspi-17" edge="1" parent="1" source="t_events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.468;entryY=-0.011;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="t_venues">
+        <mxCell id="2YyxEMkieE0dGTY2nspi-17" edge="1" parent="1" source="t_events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.468;entryY=-0.011;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=ERmany;startFill=0;" target="t_venues">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="2YyxEMkieE0dGTY2nspi-19" edge="1" parent="1" source="t_seats_n2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1.021;entryY=0.097;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="t_sectors_g2">
