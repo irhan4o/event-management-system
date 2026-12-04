@@ -1,5 +1,5 @@
-USE event_management_system;
-DELIMITER $$
+USE Event_Management_System;
+DELIMITER //
 
 -- 1. UNIFIED VALIDATION WHEN ADDING A TICKET TO AN ORDER
 -- Validates: order status is 'pending', event has not started, and user meets min_age.
@@ -36,7 +36,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'User does not meet the minimum age requirement for this event.';
     END IF;
-END$$
+END//
 
 
 -- 2. PREVENT REMOVING TICKETS FROM FINALIZED ORDERS
@@ -53,7 +53,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cannot remove tickets from a finalized or cancelled order.';
     END IF;
-END$$
+END//
 
 
 -- 3. AUTOMATICALLY RECALCULATE ORDER TOTAL ON INSERT
@@ -69,7 +69,7 @@ BEGIN
     UPDATE orders
     SET total = total + ticket_price
     WHERE id = NEW.order_id;
-END$$
+END//
 
 
 -- 4. AUTOMATICALLY RECALCULATE ORDER TOTAL ON DELETE
@@ -85,7 +85,7 @@ BEGIN
     UPDATE orders
     SET total = GREATEST(0, total - ticket_price)
     WHERE id = OLD.order_id;
-END$$
+END//
 
 
 -- 5. VALIDATE TICKET VENUE AND SEAT MATCH (INSERT & UPDATE)
@@ -108,7 +108,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Selected seat does not belong to the venue hosting the event.';
     END IF;
-END$$
+END//
 
 CREATE TRIGGER trg_validate_ticket_venue_update
 BEFORE UPDATE ON tickets
@@ -130,7 +130,7 @@ BEGIN
             SET MESSAGE_TEXT = 'Selected seat does not belong to the venue hosting the event.';
         END IF;
     END IF;
-END$$
+END//
 
 
 -- 6. PREVENT OVERLAPPING EVENTS IN THE SAME VENUE (INSERT & UPDATE)
@@ -147,7 +147,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Another event is already scheduled in this venue during the selected time.';
     END IF;
-END$$
+END//
 
 CREATE TRIGGER trg_prevent_event_overlap_update
 BEFORE UPDATE ON events
@@ -162,7 +162,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Updated schedule overlaps with another event in the same venue.';
     END IF;
-END$$
+END//
 
 
 -- 7. ENFORCE SECTOR CAPACITY LIMIT
@@ -181,6 +181,6 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Maximum seat capacity for this sector has been reached.';
     END IF;
-END$$
+END//
 
 DELIMITER ;
