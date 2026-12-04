@@ -1,74 +1,8 @@
--- Create event
+USE Event_Management_System;
+
 DELIMITER //
-
-CREATE PROCEDURE usp_create_event(
-    IN p_title VARCHAR(50),
-    IN p_descr TEXT,
-    IN p_start_at DATETIME,
-    IN p_end_at DATETIME,
-    IN p_venue_id INT,
-    IN p_org_id INT,
-    IN p_type_id CHAR(3),
-    IN p_min_age TINYINT
-)
-BEGIN
-    IF p_title IS NULL OR TRIM(p_title) = '' THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Event title cannot be empty';
-    END IF;
-
-    IF p_descr IS NULL OR TRIM(p_descr) = '' THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Event description cannot be empty';
-    END IF;
-
-    IF p_start_at IS NULL OR p_end_at IS NULL
-       OR p_end_at <= p_start_at THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Invalid event dates';
-    END IF;
-
-    IF p_venue_id IS NULL OR NOT EXISTS (
-        SELECT 1 FROM `venues` WHERE `id` = p_venue_id
-    ) THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Venue does not exist';
-    END IF;
-
-    IF p_org_id IS NULL OR NOT EXISTS (
-        SELECT 1 FROM `organisers` WHERE `id` = p_org_id
-    ) THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Organiser does not exist';
-    END IF;
-
-    IF p_type_id IS NULL OR NOT EXISTS (
-        SELECT 1 FROM `event_types` WHERE `id` = p_type_id
-    ) THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Event type does not exist';
-    END IF;
-
-    IF p_min_age IS NULL OR p_min_age NOT BETWEEN 0 AND 99 THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Minimum age must be between 0 and 99';
-    END IF;
-
-    INSERT INTO `events`(
-        `title`, `descr`, `start_at`, `end_at`,
-        `venue_id`, `org_id`, `type_id`, `min_age`
-    )
-    VALUES(
-        p_title, p_descr, p_start_at, p_end_at,
-        p_venue_id, p_org_id, p_type_id, p_min_age
-    );
-END //
-
-DELIMITER ;
 
 --  Get upcoming events
-DELIMITER //
-
 CREATE PROCEDURE usp_get_upcoming_events()
 BEGIN
     SELECT
@@ -90,11 +24,9 @@ BEGIN
     ORDER BY `e`.`start_at` ASC;
 END //
 
-DELIMITER ;
+
 
 -- Get events by type
-DELIMITER //
-
 CREATE PROCEDURE usp_get_events_by_type(IN p_type_id CHAR(3))
 BEGIN
     IF NOT EXISTS (
@@ -123,11 +55,9 @@ BEGIN
     ORDER BY `e`.`start_at`;
 END //
 
-DELIMITER ;
+
 
 -- Search event by name
-DELIMITER //
-
 CREATE PROCEDURE usp_search_events(
     IN p_title VARCHAR(50)
 )
@@ -166,11 +96,9 @@ BEGIN
 
 END //
 
-DELIMITER ;
+
 
 -- Get bestselling events
-DELIMITER //
-
 CREATE PROCEDURE usp_get_best_selling_events(
     IN p_limit INT
 )
@@ -206,11 +134,9 @@ BEGIN
 
 END //
 
-DELIMITER ;
+
 
 -- Get event revenue
-DELIMITER //
-
 CREATE PROCEDURE usp_get_event_revenue(
     IN p_event_id INT
 )
@@ -244,11 +170,9 @@ BEGIN
 
 END //
 
-DELIMITER ;
+
 
 -- Get user purchase history
-DELIMITER //
-
 CREATE PROCEDURE usp_get_user_purchase_history(
     IN p_user_id INT
 )
@@ -279,10 +203,12 @@ BEGIN
     INNER JOIN `tickets` `t` ON `oi`.`ticket_id` = `t`.`id`
     INNER JOIN `events` `e` ON `t`.`event_id` = `e`.`id`
     INNER JOIN `seats` `se` ON `t`.`seat_id` = `se`.`id`
-    INNER JOIN `sectors sec` ON `se`.`sector_id` = `sec`.`id`
+    INNER JOIN `sectors` `sec` ON `se`.`sector_id` = `sec`.`id`
     WHERE `o`.`user_id` = p_user_id
     ORDER BY `o`.`created_at` DESC, `o`.`id`, `t`.`id`;
 
 END //
+
+
 
 DELIMITER ;

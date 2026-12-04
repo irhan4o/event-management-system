@@ -2,9 +2,6 @@
 USE Event_Management_System;
 
 
-SELECT * FROM tickets -- за тестване
-
-
 INSERT INTO event_types
 VALUES
 ('CUL','Cultural & Entertainment'),
@@ -230,22 +227,9 @@ VALUES
 
 INSERT INTO order_items (order_id, ticket_id)
 VALUES
-(1, 4),  
-(1, 8),    
-(3, 1),   
-(4, 6),   
-(4, 13),  
-(4, 5),    
-(5, 7),    
-(7, 11),   
-(10, 18),  
-(10, 12),  
-(11, 20),  
-(11, 21), 
-(14, 2),   
-(14, 3),   
-(14, 10), 
-(15, 9),  
+(3, 4),
+(3, 1),
+(15, 9),
 (15, 22);
 
 
