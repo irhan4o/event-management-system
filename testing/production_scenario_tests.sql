@@ -27,3 +27,23 @@ GROUP BY v.id, v.name ORDER BY booked_hours DESC LIMIT 3;
 SELECT et.id, COUNT(e.id) AS events
 FROM event_types et LEFT JOIN events e ON e.type_id = et.id
 GROUP BY et.id ORDER BY et.id;
+
+-- A5. Tickets sold and money per event, PAID orders only (GROUP BY + SUM).
+--     EXPECTED: event 2 -> 5 tickets / 360.00 | event 1 -> 4 / 260.00 | event 5 -> 2 / 100.00 | event 7 -> 1 / 45.00
+SELECT e.id, e.title, COUNT(*) AS tickets_sold, SUM(t.price) AS revenue
+FROM order_items oi
+JOIN orders o  ON o.id = oi.order_id AND o.status = 'paid'
+JOIN tickets t ON t.id = oi.ticket_id
+JOIN events e  ON e.id = t.event_id
+GROUP BY e.id, e.title
+ORDER BY revenue DESC;
+
+-- A6. Monthly paid revenue + running total (window function).
+--     EXPECTED: 2026-01 405.00 / 405.00 | 2026-02 250.00 / 655.00 | 2026-03 110.00 / 765.00
+SELECT DATE_FORMAT(created_at, '%Y-%m') AS month,
+       SUM(total) AS revenue,
+       SUM(SUM(total)) OVER (ORDER BY DATE_FORMAT(created_at, '%Y-%m')) AS running_total
+FROM orders
+WHERE status = 'paid'
+GROUP BY 1
+ORDER BY 1;
