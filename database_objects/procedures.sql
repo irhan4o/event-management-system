@@ -2,7 +2,10 @@ USE Event_Management_System;
 
 DELIMITER //
 
---  Get upcoming events
+
+
+
+-- извличане на предстоящи събития
 CREATE PROCEDURE usp_get_upcoming_events()
 BEGIN
     SELECT
@@ -26,7 +29,10 @@ END //
 
 
 
--- Get events by type
+
+
+
+-- извличане на събития по тип
 CREATE PROCEDURE usp_get_events_by_type(IN p_type_id CHAR(3))
 BEGIN
     IF NOT EXISTS (
@@ -57,7 +63,10 @@ END //
 
 
 
--- Search event by name
+
+
+
+-- търсене на събития по име
 CREATE PROCEDURE usp_search_events(
     IN p_title VARCHAR(50)
 )
@@ -98,7 +107,10 @@ END //
 
 
 
--- Get bestselling events
+
+
+
+-- извличане на най-продаваните събития
 CREATE PROCEDURE usp_get_best_selling_events(
     IN p_limit INT
 )
@@ -136,7 +148,10 @@ END //
 
 
 
--- Get event revenue
+
+
+
+-- справка за приходите от събитие
 CREATE PROCEDURE usp_get_event_revenue(
     IN p_event_id INT
 )
@@ -172,7 +187,9 @@ END //
 
 
 
--- Get user purchase history
+
+
+-- извличане на историята на покупките на потребител
 CREATE PROCEDURE usp_get_user_purchase_history(
     IN p_user_id INT
 )
@@ -208,7 +225,5 @@ BEGIN
     ORDER BY `o`.`created_at` DESC, `o`.`id`, `t`.`id`;
 
 END //
-
-
 
 DELIMITER ;

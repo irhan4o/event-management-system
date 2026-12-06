@@ -1,4 +1,4 @@
--- първо да се създаде базата Database_tables_keys.sql
+-- Ред на изпълнение върху празна база: Database_tables_keys.sql, triggers.sql, indexes.sql, initial_data.sql
 USE Event_Management_System;
 
 
@@ -11,7 +11,7 @@ VALUES
 ('OTH','Other');
 
 
-INSERT INTO sponsors (`name`, email, phone_num)
+INSERT INTO sponsors (name, email, phone_num)
 VALUES
 ('Telerik Academy', 'info@telerik-academy.bg', '+359 2 8001 100'),
 ('Vivacom Bulgaria', 'sponsor@vivacom.bg', '+359 2 4001 000'),
@@ -30,7 +30,7 @@ VALUES
 ('Bulstrad Vienna Insurance Group', 'partners@bulstrad.bg', NULL);
 
 
-INSERT INTO organisers (`name`, email, phone_num)
+INSERT INTO organisers (name, email, phone_num)
 VALUES
 ('Ivan Petrov', 'ivan.petrov@events.bg', '+359 888 111 222'),
 ('Maria Georgieva', 'maria.georgieva@events.bg', '+359 887 222 333'),
@@ -49,7 +49,7 @@ VALUES
 ('Boris Kirilov', 'boris.kirilov@events.bg', NULL);
 
 
-INSERT INTO users (first_name, last_name, birthdate, email, phone_num, username, `password`, gender)
+INSERT INTO users (first_name, last_name, birthdate, email, phone_num, username, password, gender)
 VALUES
 ('Ivan', 'Petrov', '1990-03-15', 'ivan.petrov@mail.bg', '+359 888 111 222', 'ivan_petrov', SHA2('Pass#001', 256), 'M'),
 ('Maria', 'Georgieva', '1995-07-22', 'maria.georgieva@mail.bg', '+359 887 222 333', 'maria_georgieva', SHA2('Pass#002', 256), 'F'),
@@ -68,7 +68,7 @@ VALUES
 ('Boris', 'Kirilov', '1989-07-04', 'boris.kirilov@mail.bg', '+359 882 567 890', 'boris_kirilov', SHA2('Pass#015', 256), NULL);
 
 
-INSERT INTO venues (`name`, city, `address`)
+INSERT INTO venues (name, city, address)
 VALUES
 ('National Palace of Culture', 'Sofia', '1 Bulgaria Square'),
 ('Arena Sofia', 'Sofia', '1 Asen Yordanov Boulevard'),
@@ -82,7 +82,7 @@ VALUES
 ('Kazanlak Cultural Center', 'Kazanlak', '3 Rose Valley Street');
 
 
-INSERT INTO sectors (venue_id, `name`, cap)
+INSERT INTO sectors (venue_id, name, cap)
 VALUES
 (1, 'Hall 1 - Orchestra', 1200),
 (1, 'Hall 1 - Balcony', 800),
@@ -128,26 +128,28 @@ VALUES
 (5, 2, 1), (5, 2, 2), (5, 2, 3);
 
 
-INSERT INTO orders (user_id, `status`, created_at, total)
+-- Всички поръчки влизат като 'pending', защото тригерът позволява добавяне на билети само в такива.
+-- total = 0.01 е временна стойност (CHECK total > 0); реалната сума се записва в края на файла.
+INSERT INTO orders (user_id, status, created_at, total)
 VALUES
-(1, 'paid', '2026-01-10 10:15:00', 85.00),
-(2, 'paid', '2026-01-12 14:30:00', 120.50),
-(3, 'pending', '2026-01-15 09:45:00', 60.00),
-(4, 'paid', '2026-01-18 18:20:00', 240.00),
-(5, 'cancelled', '2026-01-20 11:05:00', 45.00),
-(6, 'paid', '2026-02-02 16:40:00', 175.00),
-(7, 'refunded', '2026-02-05 12:10:00', 90.00),
-(8, 'paid', '2026-02-08 20:00:00', 310.75),
-(9, 'pending', '2026-02-14 08:30:00', 55.00),
-(10, 'paid', '2026-02-20 13:25:00', 130.00),
-(11, 'cancelled', '2026-03-01 17:50:00', 70.00),
-(12, 'paid', '2026-03-05 19:15:00', 205.00),
-(13, 'paid', '2026-03-10 10:00:00', 95.50),
-(14, 'refunded', '2026-03-15 15:35:00', 150.00),
-(1, 'pending', '2026-03-20 21:10:00', 65.00);
+(1, 'pending', '2026-01-10 10:15:00', 0.01),
+(2, 'pending', '2026-01-12 14:30:00', 0.01),
+(3, 'pending', '2026-01-15 09:45:00', 0.01),
+(4, 'pending', '2026-01-18 18:20:00', 0.01),
+(5, 'pending', '2026-01-20 11:05:00', 0.01),
+(6, 'pending', '2026-02-02 16:40:00', 0.01),
+(7, 'pending', '2026-02-05 12:10:00', 0.01),
+(8, 'pending', '2026-02-08 20:00:00', 0.01),
+(9, 'pending', '2026-02-14 08:30:00', 0.01),
+(10, 'pending', '2026-02-20 13:25:00', 0.01),
+(11, 'pending', '2026-03-01 17:50:00', 0.01),
+(12, 'pending', '2026-03-05 19:15:00', 0.01),
+(13, 'pending', '2026-03-10 10:00:00', 0.01),
+(14, 'pending', '2026-03-15 15:35:00', 0.01),
+(1, 'pending', '2026-03-20 21:10:00', 0.01);
 
 
-INSERT INTO `events` (title, descr, start_at, end_at, venue_id, org_id, type_id, min_age)
+INSERT INTO events (title, descr, start_at, end_at, venue_id, org_id, type_id, min_age)
 VALUES
 ('Sofia Tech Summit 2027', 'A one-day conference on software, AI and cloud technologies with speakers from across Europe.', '2027-02-18 09:00:00', '2027-02-18 18:00:00', 1, 1, 'COR', 16),
 ('Winter Rock Night', 'A big rock concert featuring the best Bulgarian bands.', '2027-02-27 20:00:00', '2027-02-27 23:30:00', 2, 2, 'CUL', 12),
@@ -222,14 +224,42 @@ VALUES
 (5, 23, 50.00),
 (5, 28, 35.00),
 (5, 29, 35.00),
-(5, 30, 35.00);
+(5, 30, 35.00),
+-- Event 1: one more ticket (ticket id 23)
+(1, 6, 60.00);
 
 
 INSERT INTO order_items (order_id, ticket_id)
 VALUES
-(3, 4),
+(1, 4), (1, 8),
+(2, 14),
 (3, 1),
-(15, 9),
-(15, 22);
+(4, 6), (4, 13), (4, 5),
+(5, 7),
+(6, 15),
+(7, 11),
+(8, 16),
+(9, 17),
+(10, 18), (10, 12),
+(11, 20), (11, 21),
+(12, 19),
+(13, 23),
+(14, 2), (14, 3), (14, 10),
+(15, 9), (15, 22);
 
 
+-- Тригерът е добавил цените към временната стойност, затова total се преизчислява от билетите
+UPDATE orders
+SET total = (
+    SELECT SUM(t.price)
+    FROM order_items oi
+    JOIN tickets t ON t.id = oi.ticket_id
+    WHERE oi.order_id = orders.id
+)
+WHERE id > 0;
+
+
+-- Крайни статуси (поръчки 3, 9 и 15 остават 'pending')
+UPDATE orders SET status = 'paid' WHERE id IN (1, 2, 4, 6, 8, 10, 12, 13);
+UPDATE orders SET status = 'cancelled' WHERE id IN (5, 11);
+UPDATE orders SET status = 'refunded' WHERE id IN (7, 14);

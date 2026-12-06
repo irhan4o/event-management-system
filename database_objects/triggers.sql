@@ -1,8 +1,16 @@
 USE Event_Management_System;
+
+
 DELIMITER //
 
--- 1. UNIFIED VALIDATION WHEN ADDING A TICKET TO AN ORDER
--- Validates: order status is 'pending', event has not started, and user meets min_age.
+
+
+
+-- проверка на статуса на поръчката, началото на събитието и минималната възраст при добавяне на билет като проверява:
+-- 1. дали поръчката е в статус „pending“
+-- 2. дали събитието е започнало или приключило
+-- 3. дали потребителят отговаря на минималната възраст за събитието
+
 CREATE TRIGGER trg_validate_order_item_insert
 BEFORE INSERT ON order_items
 FOR EACH ROW
@@ -39,8 +47,12 @@ BEGIN
 END//
 
 
--- 2. PREVENT REMOVING TICKETS FROM FINALIZED ORDERS
--- Blocks deletion of order items if the order is no longer in 'pending' status.
+
+
+
+
+-- проверка на статуса на поръчката при премахване на билет като проверява:
+-- 1. дали поръчката е в статус „pending“
 CREATE TRIGGER trg_lock_finalized_order_delete
 BEFORE DELETE ON order_items
 FOR EACH ROW
@@ -56,8 +68,13 @@ BEGIN
 END//
 
 
--- 3. AUTOMATICALLY RECALCULATE ORDER TOTAL ON INSERT
--- Adds the ticket price to orders.total when a new item is inserted.
+
+
+
+
+-- актуализиране на общата сума на поръчката при добавяне на билет
+-- 1. извличане на цената на новия билет
+-- 2. актуализиране на общата сума на поръчката
 CREATE TRIGGER trg_update_order_total_insert
 AFTER INSERT ON order_items
 FOR EACH ROW
@@ -72,8 +89,12 @@ BEGIN
 END//
 
 
--- 4. AUTOMATICALLY RECALCULATE ORDER TOTAL ON DELETE
--- Subtracts the ticket price from orders.total when an item is removed.
+
+
+
+-- актуализиране на общата сума на поръчката при премахване на билет
+-- 1. извличане на цената на стария билет
+-- 2. актуализиране на общата сума на поръчката
 CREATE TRIGGER trg_update_order_total_delete
 AFTER DELETE ON order_items
 FOR EACH ROW
@@ -88,8 +109,15 @@ BEGIN
 END//
 
 
--- 5. VALIDATE TICKET VENUE AND SEAT MATCH (INSERT & UPDATE)
--- Ensures the assigned seat belongs to the venue hosting the event.
+
+
+
+
+
+
+-- проверка дали мястото за сядане е в залата на събитието при добавяне и актуализиране на билет
+-- 1. извличане на venue_id на събитието
+-- 2. извличане на venue_id на мястото за сядане
 CREATE TRIGGER trg_validate_ticket_venue_insert
 BEFORE INSERT ON tickets
 FOR EACH ROW
@@ -133,8 +161,12 @@ BEGIN
 END//
 
 
--- 6. PREVENT OVERLAPPING EVENTS IN THE SAME VENUE (INSERT & UPDATE)
--- Ensures no two events are scheduled in the same venue during overlapping time slots.
+
+
+
+
+
+-- проверка за припокриване на събития в една и съща зала при добавяне и актуализиране
 CREATE TRIGGER trg_prevent_event_overlap_insert
 BEFORE INSERT ON events
 FOR EACH ROW
@@ -165,8 +197,14 @@ BEGIN
 END//
 
 
--- 7. ENFORCE SECTOR CAPACITY LIMIT
--- Ensures the total number of created seats in a sector does not exceed sectors.cap.
+
+
+
+
+
+
+
+-- проверка дали броят на местата в сектор не надвишава капацитета му
 CREATE TRIGGER trg_check_sector_capacity
 BEFORE INSERT ON seats
 FOR EACH ROW

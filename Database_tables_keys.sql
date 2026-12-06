@@ -28,7 +28,7 @@ CREATE TABLE users(
     username VARCHAR(30) NOT NULL UNIQUE,
     `password` VARCHAR(255) NOT NULL,
     gender CHAR(1),
-    
+    `role` ENUM('user', 'admin') NOT NULL DEFAULT ('user'), 
     CONSTRAINT chk_gender CHECK (`gender` IN ('F', 'M', 'O')),
     CONSTRAINT chk_birthdate CHECK(`birthdate` > '1900-01-01')
 ); 
@@ -168,5 +168,3 @@ CREATE TABLE order_items(
 	ON DELETE CASCADE
     ON UPDATE CASCADE   
 );
-
-

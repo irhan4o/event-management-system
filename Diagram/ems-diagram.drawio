@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram id="ems-er" name="Event Management System">
-    <mxGraphModel dx="2049" dy="1135" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
+    <mxGraphModel dx="2946" dy="1631" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -449,7 +449,7 @@
           <mxGeometry height="20" width="62" x="238" y="107" as="geometry" />
         </mxCell>
         <mxCell id="t_users" parent="1" style="swimlane;fontStyle=1;childLayout=none;horizontal=1;startSize=30;fillColor=#fbe2bd;strokeColor=#aab3c0;swimlaneFillColor=#ffffff;fontFamily=Courier New;fontSize=13;fontColor=#1b2430;align=left;spacingLeft=10;collapsible=0;rounded=1;arcSize=4;" value="users" vertex="1">
-          <mxGeometry height="220" width="300" x="1269" y="253" as="geometry" />
+          <mxGeometry height="237" width="300" x="1269" y="253" as="geometry" />
         </mxCell>
         <mxCell id="t_users_n0" parent="t_users" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Courier New;fontSize=12;fontColor=#1b2430;" value="id" vertex="1">
           <mxGeometry height="20" width="132" y="30" as="geometry" />
@@ -525,6 +525,15 @@
         </mxCell>
         <mxCell id="t_users_t8" parent="t_users" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="CHAR(1)" vertex="1">
           <mxGeometry height="20" width="106" x="132" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="tOxAm3C0Sm_AptwCbg96-1" parent="t_users" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Courier New;fontSize=12;fontColor=#1b2430;" value="role" vertex="1">
+          <mxGeometry height="20" width="132" y="209" as="geometry" />
+        </mxCell>
+        <mxCell id="tOxAm3C0Sm_AptwCbg96-2" parent="t_users" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=2;fontFamily=Courier New;fontSize=11;fontColor=#667283;" value="ENUM" vertex="1">
+          <mxGeometry height="20" width="106" x="132" y="209" as="geometry" />
+        </mxCell>
+        <mxCell id="tOxAm3C0Sm_AptwCbg96-3" parent="t_users" style="text;html=0;align=right;verticalAlign=middle;spacingRight=8;fontStyle=1;fontSize=10;fontColor=#9a4a00;" value="NN" vertex="1">
+          <mxGeometry height="20" width="62" x="238" y="209" as="geometry" />
         </mxCell>
         <mxCell id="2YyxEMkieE0dGTY2nspi-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=none;startFill=0;endArrow=ERmany;endFill=0;">
           <mxGeometry relative="1" as="geometry">
