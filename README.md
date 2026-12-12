@@ -52,8 +52,8 @@ Event Management System е база данни, която обслужва пъ
 ## Технологии и СУБД
 
 - **СУБД:** MySQL 8.0.16+
-- **Storage engine:** InnoDB
-- **Кодировка:** `utf8mb4`
+- **Storage engine:** InnoDB е необходим за външните ключове и транзакциите; DDL скриптът не задава изрично engine
+- **Кодировка:** DDL скриптът не задава изрично character set или collation; `utf8mb4` е препоръчителна настройка
 - **Инструмент за моделиране:** MySQL Workbench
 - **Език:** SQL
 
@@ -65,10 +65,10 @@ Event Management System е база данни, която обслужва пъ
 |--------------|------------|
 | `Database_tables_keys.sql` | Създава базата `Event_Management_System`, таблиците, ключовете и ограниченията |
 | `initial_data.sql` | Начални (примерни) данни за всички таблици |
-| `database_objects/ems_triggers.sql` | 9 тригера за валидация и автоматични изчисления |
-| `database_objects/ems_procedures.sql` | 6 справочни съхранени процедури |
-| `database_objects/ems_procedures_with_transactions.sql` | Процедура с транзакция (`add_ticket_to_order`) |
-| `database_objects/ems_index.sql` | 7 индекса за по-бързо търсене |
+| `database_objects/triggers.sql` | 9 тригера за валидация и автоматични изчисления |
+| `database_objects/procedures.sql` | 6 справочни съхранени процедури |
+| `database_objects/procedures_with_transactions.sql` | Процедура с транзакция (`add_ticket_to_order`) |
+| `database_objects/indexes.sql` | 7 индекса за по-бързо търсене |
 | `testing/` | Тестови сценарии и проверочни заявки |
 | `Diagram/` | ER диаграма (`ems-diagram.png`) |
 | `DBMS, tablespaces and parameters.txt` | Избор на СУБД, таблични пространства и параметри |
@@ -77,16 +77,16 @@ Event Management System е база данни, която обслужва пъ
 
 ## Инсталация
 
-**Изисквания:** MySQL 8.0.16+ или Percona Server, клиент (MySQL Workbench, `mysql` CLI).
+**Изисквания:** MySQL 8.0.16+ или съвместима версия на Percona Server, клиент (MySQL Workbench, `mysql` CLI).
 
 Изпълнявайте скриптовете в следния ред:
 
 1. `Database_tables_keys.sql` – създава базата и таблиците
-2. `database_objects/ems_index.sql` – създава индексите
-3. `database_objects/ems_triggers.sql` – създава тригерите
-4. `database_objects/ems_procedures.sql` – създава справочните процедури
-5. `database_objects/ems_procedures_with_transactions.sql` – създава процедурата с транзакция
-6. `initial_data.sql` – зарежда примерните данни
+2. `database_objects/triggers.sql` – създава тригерите, необходими при зареждане на данните
+3. `database_objects/indexes.sql` – създава индексите
+4. `initial_data.sql` – зарежда примерните данни
+5. `database_objects/procedures.sql` – създава справочните процедури
+6. `database_objects/procedures_with_transactions.sql` – създава `add_ticket_to_order`
 7. Скриптовете от `testing/` – за проверка
 
 
@@ -165,6 +165,7 @@ erDiagram
 | username | VARCHAR(30) | NOT NULL, UNIQUE | |
 | password | VARCHAR(255) | NOT NULL | SHA-256 хеш |
 | gender | CHAR(1) | CHECK `IN ('F','M','O')` | Незадължителен |
+| role | ENUM('user','admin') | NOT NULL, по подразбиране `user` | Роля на потребителя |
 
 ### `venues`
 | Колона | Тип | Ограничения | Описание |
@@ -256,7 +257,7 @@ erDiagram
 
 ## Тригери
 
-Файл: `database_objects/ems_triggers.sql`
+Файл: `database_objects/triggers.sql`
 
 | Тригер | Таблица | Момент | Описание |
 |--------|---------|--------|----------|
@@ -274,7 +275,7 @@ erDiagram
 
 ## Съхранени процедури
 
-### Справки – `database_objects/ems_procedures.sql`
+### Справки – `database_objects/procedures.sql`
 
 | Процедура | Параметри | Описание |
 |-----------|-----------|----------|
@@ -285,7 +286,7 @@ erDiagram
 | `usp_get_event_revenue(p_event_id)` | ID на събитие | Продадени билети и приход за едно събитие (само `paid` поръчки) |
 | `usp_get_user_purchase_history(p_user_id)` | ID на потребител | Всички поръчки на потребителя със събитие, сектор, ред и място |
 
-### Транзакционна процедура – `database_objects/ems_procedures_with_transactions.sql`
+### Транзакционна процедура – `database_objects/procedures_with_transactions.sql`
 
 **`add_ticket_to_order(p_order_id, p_ticket_id)`**
 
@@ -299,7 +300,7 @@ erDiagram
 
 ## Индекси
 
-Файл: `database_objects/ems_index.sql`
+Файл: `database_objects/indexes.sql`
 
 | Индекс | Таблица | Колони | Цел |
 |--------|---------|--------|-----|
@@ -327,14 +328,19 @@ erDiagram
 | orders | 15 |
 | events | 15 (от февруари до октомври 2027) |
 | events_sponsors | 25 |
-| tickets | 22 |
-| order_items | 4 |
+| tickets | 23 |
+| order_items | 23 |
 
 Паролите на примерните потребители се хешират със `SHA2(..., 256)`.
 
 ## Тестване
 
-Тестовите сценарии са в папка `testing/`. Препоръчителни проверки:
+Тестовите сценарии са в `testing/test_data.sql`, `testing/test_queries.sql` и
+`testing/test_procedures_transactions.sql`. Изпълнявайте ги след инсталацията и
+зареждането на примерните данни. Резултатът от заявките за предстоящи събития
+зависи от текущото време (`NOW()`).
+
+Препоръчителни проверки:
 
 | Какво се проверява | Очакван резултат |
 |--------------------|------------------|
